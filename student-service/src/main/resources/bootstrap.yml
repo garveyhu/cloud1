@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: student-service
+  profiles:
+    active: local
+  cloud:
+    nacos:
+      discovery:
+        group: DEFAULT_GROUP
+      config:
+        file-extension: yml
+        shared-configs:
+          - data-id: cloud1-general-${spring.profiles.active}.yml
+            group: DEFAULT_GROUP
+            refresh: true
+          - data-id: cloud1-mysql-${spring.profiles.active}.yml
+            group: DEFAULT_GROUP
+            refresh: true
+
+---
+# local环境
+spring:
+  config:
+    activate:
+      on-profile: local
+  cloud:
+    nacos:
+      server-addr: 127.0.0.1:8848
+      username: nacos
+      password: nacos
+      discovery:
+        namespace: 3f425efc-d912-4d78-a15a-3b159bd6a11c
+      config:
+        namespace: 3f425efc-d912-4d78-a15a-3b159bd6a11c
